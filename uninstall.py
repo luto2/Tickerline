@@ -30,6 +30,7 @@ added = [
     CONF / "quickshell/ii/modules/ii/bar/TickerYoutube.qml",
     CONF / "quickshell/ii/modules/ii/bar/TickerYoutubePanel.qml",
     CONF / "quickshell/ii/modules/ii/bar/TickerYoutubeButton.qml",
+    CONF / "quickshell/ii/modules/settings/TickerYoutubeConfig.qml",
     CONF / "quickshell/ii/modules/common/models/quickToggles/MotionToggle.qml",
     CONF / "quickshell/ii/services/ai/ClaudeCodeApiStrategy.qml",
     CONF / "quickshell/ii/assets/icons/claude-symbolic.svg",

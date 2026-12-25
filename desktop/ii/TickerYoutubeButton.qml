@@ -28,7 +28,7 @@ MouseArea {
     }
 
     LazyLoader {
-        active: root.popupOpen
+        active: root.popupOpen && TickerYoutube.configured
         component: PanelWindow {
             id: popup
             screen: root.QsWindow.window?.screen ?? null

@@ -317,7 +317,7 @@ The mockups (in QWD; copies in `docs/images/`) show the target. The running them
 | Background | `surface-base` at 0.92 with blur, 1 px `divider` bottom edge with tick marks |
 | Left | 12×12 cyan square (opens the left sidebar), window class (caption, `text-muted`), window title (body, `text-primary`) |
 | Center | Workspaces 1 to 10 |
-| Right, right to left | Date `SAT 24 OCT` (mono 9, muted), clock `13:30` (mono 10/600, primary), divider, battery %, battery icon lying flat with the terminal pointing right, volume, network, notifications, divider, `CPU 12%` `MEM 5.1G` (label mono 9 muted, value mono 10 primary), YouTube icon (only when set up), tray |
+| Right, right to left | Date `SAT 24 OCT` (mono 9, muted), clock `13:30` (mono 10/600, primary), divider, battery %, battery icon lying flat with the terminal pointing right, volume, network, notifications, divider, `CPU 12%` `MEM 5.1G` (label mono 9 muted, value mono 10 primary), YouTube icon (only when switched on), tray |
 | Icons | 16 px, `text-secondary`, 16 px between modules |
 | Dividers | 1×20 px `divider` between module groups |
 
@@ -488,7 +488,7 @@ The protocol details are in [NOTES.md](../NOTES.md#sidebar-ai-claude-code).
 
 ### 5.10 YouTube panel
 
-Optional; nothing shows until `youtube_stats.py setup` has run.
+Off by default. The YouTube page in ii's settings has the switch, the channels, the API key and the API address.
 
 | Property | Value |
 | --- | --- |

@@ -20,7 +20,7 @@ The full reference (design rules, every color and size, how the scripts work) is
 - **Matte palette:** a calmer, lower-contrast variant for evenings. It has its own toggle in the quick panel (it replaces ii's Dark Mode toggle, since the theme is dark only). Night Light turns it on as well.
 - **Shape and motion:** no rounded corners anywhere, 2 px borders, no shadows, one ease-out curve with no overshoot.
 - **Top bar:** window title on the left, workspaces in a bracket frame in the middle (with the app icon of each busy workspace), system info and clock on the right.
-- **YouTube panel** (optional): subscribers, views, the last 24 hours and the newest video of your channels, on the wallpaper at the top right. The icon left of CPU shows it above your windows. It stays hidden until you [set it up](#youtube-panel).
+- **YouTube panel** (optional): subscribers, views, the last 24 hours and the newest video of your channels, on the wallpaper at the top right. The icon left of CPU shows it above your windows. Off by default, see [YouTube panel](#youtube-panel).
 - **Right sidebar:** quick tiles, notifications grouped per app, and Calendar / To Do / Timer tabs.
 - **Lock screen** (hyprlock) in the boot menu's layout, with a button that opens the login screen for another user (GDM only).
 - **Launcher** (fuzzel), **terminal** (kitty) spacing, **fonts** (IBM Plex Sans, BlexMono Nerd Font, Chakra Petch), **icons** (Papirus-Dark) and **cursor** (Bibata Original Classic).
@@ -92,18 +92,16 @@ While Night Light is on, Matte is on too; the toggle then says "On with Night Li
 
 ## YouTube panel
 
-Shows public numbers for up to 10 channels. It needs an API key of your own:
+Shows public numbers for up to 10 channels. It's off until you switch it on:
 
 1. In [Google Cloud](https://console.cloud.google.com/apis/credentials), enable **YouTube Data API v3**, then Create credentials > API key. Restrict the key to that API.
-2. Run this and enter the key and your channels (`@handle` or channel ID):
-   ```
-   python3 ~/.local/share/tickerline/youtube_stats.py setup
-   ```
-3. Restart the shell (log out and back in), or wait up to 5 minutes.
+2. Open ii's settings (Super + I), page **YouTube**. Save the key, add your channels (`@handle`, channel ID or link) and turn on the switch at the top. The panel shows the channels that are switched on.
 
-The numbers refresh every 15 minutes, when you open the panel, and with its refresh button. Until there are 24 hours of history, the third number covers the time since the setup and its label says how long that is. A click on a channel or a video opens it in the browser.
+The numbers refresh every 15 minutes, when you open the panel, and with its refresh button. Until there are 24 hours of history, the third number covers the time since you added the channel and its label says how long that is. A click on a channel or a video opens it in the browser.
 
-The key is stored in `~/.config/youtube-stats/config.json`, readable only by you. It can only read public data. To hide the panel again, delete that folder.
+**API address:** if you run your own server that answers like the YouTube Data API v3 (a caching proxy, for example), enter its address on the same page. It has to use https (plain http only on this PC) and it receives your API key. An empty field means YouTube itself.
+
+The settings are in `~/.config/youtube-stats/config.json`, readable only by you. The key can only read public data. While the switch is off, nothing runs and nothing is requested.
 
 ## GRUB boot menu
 

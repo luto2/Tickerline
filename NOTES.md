@@ -37,11 +37,12 @@ Edit the files in this repo, then run `python3 install.py` again (or, for palett
 
 ## YouTube panel
 
-- `youtube_stats.py` makes every request and prints JSON; the QML only runs it. `TickerYoutube.qml` is the shared state, `TickerYoutubePanel.qml` the card, `TickerYoutubeButton.qml` the bar icon with its popup.
+- `youtube_stats.py` makes every request and prints JSON; the QML only runs it. `TickerYoutube.qml` is the shared state, `TickerYoutubePanel.qml` the card, `TickerYoutubeButton.qml` the bar icon with its popup, `TickerYoutubeConfig.qml` the page in ii's settings.
+- ii's settings window is its own process. It sends changes to `youtube_stats.py apply` on stdin (the key must not be an argument) and then tells the shell with `qs -c ii ipc call tickerYoutube reload`.
 - The panel behind the windows is a child of ii's `Background.qml`, not a layer of its own. ii's wallpaper sits on the bottom layer too, surfaces on one layer stack in the order they appear, and ii re-creates the wallpaper after a fullscreen window.
 - YouTube's servers return different counts for the same video within a minute. The script shows the highest count of the last 6 hours, so numbers don't jump back.
 - Titles come from the web: keep `textFormat: Text.PlainText`, or a title with HTML could load images. Keep the key in the request header, never in the URL or on the command line.
-- A copy of `youtube_stats.py` also drives a KDE Plasma widget in another repo. It has to keep working without anything from this one.
+- `youtube_stats.py setup` asks for everything in a terminal instead, for use without ii.
 
 ## Units and syntax
 

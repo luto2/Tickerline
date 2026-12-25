@@ -14,10 +14,13 @@ Singleton {
     readonly property bool loading: fetcher.running
     property string openScreen: "" // name of the screen whose popup is open, "" = closed
 
+    property bool again: false // a reload that came in while the script was running
+
     // force: skip the 15 minute cache. The script still waits 30 seconds between requests
     function refresh(force) {
         if (fetcher.running)
             return;
+        again = false;
         fetcher.command = ["python3", "@@SCRIPT@@", "fetch", "--max-age", force ? "30" : "840"];
         fetcher.running = true;
     }
@@ -38,8 +41,21 @@ Singleton {
         return !c.gained_hours ? "24 H" : c.gained_hours < 1 ? "<1 H" : `${Math.floor(c.gained_hours)} H`;
     }
 
+    Component.onCompleted: refresh(false)
+
+    IpcHandler {
+        target: "tickerYoutube"
+        // The settings window calls this after every change
+        function reload(): void {
+            if (fetcher.running)
+                root.again = true;
+            else
+                root.refresh(false);
+        }
+    }
     Process {
         id: fetcher
+        onExited: if (root.again) Qt.callLater(root.refresh, false)
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
@@ -52,9 +68,8 @@ Singleton {
     }
     Timer {
         interval: 5 * 60 * 1000 // looks at the cache; the script asks YouTube every 15 minutes
-        running: true
+        running: root.configured // off = nothing runs
         repeat: true
-        triggeredOnStart: true
         onTriggered: root.refresh(false)
     }
 }

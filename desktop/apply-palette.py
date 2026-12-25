@@ -324,10 +324,23 @@ qml_tokens = lambda q: re.sub(r'"\{\{([a-z0-9-]+)\}\}"', r'(TickerTokens.t["\1"]
 patch(II.parent / "ii/bar/BarContent.qml", lambda _: qml_tokens((HERE / "ii/BarContent.qml").read_text()))
 patch(II.parent / "ii/sidebarRight/SidebarRightContent.qml", lambda _: qml_tokens((HERE / "ii/SidebarRightContent.qml").read_text()))
 patch(II.parent / "ii/bar/TickerTokens.qml", lambda _: (HERE / "ii/TickerTokens.qml").read_text())
-# YouTube numbers: bar button, popup and the panel on the wallpaper. Hidden until youtube_stats.py setup has run
+# YouTube numbers: bar button, popup, the panel on the wallpaper and a page in ii's settings. Off until switched on there
 for name in ("TickerYoutube", "TickerYoutubePanel", "TickerYoutubeButton"):
     patch(II.parent / f"ii/bar/{name}.qml", lambda _: qml_tokens((HERE / f"ii/{name}.qml").read_text())
           .replace("@@SCRIPT@@", str(HERE / "youtube_stats.py")))
+patch(II.parent / "settings/TickerYoutubeConfig.qml", lambda _: (HERE / "ii/TickerYoutubeConfig.qml").read_text()
+      .replace("@@SCRIPT@@", str(HERE / "youtube_stats.py")))
+patch(II.parent.parent / "settings.qml", lambda q: q if "TickerYoutubeConfig" in q else q.replace(
+    '''            component: "modules/settings/ServicesConfig.qml"
+        },
+''', '''            component: "modules/settings/ServicesConfig.qml"
+        },
+        {
+            name: "YouTube", // tickerline
+            icon: "smart_display",
+            component: "modules/settings/TickerYoutubeConfig.qml"
+        },
+''', 1))
 # Inside ii's wallpaper layer, not a layer of its own: two surfaces on the same level stack in the order they
 # appear, and ii re-creates its wallpaper after a fullscreen window
 patch(II.parent / "ii/background/Background.qml", lambda q: q if "TickerYoutubePanel" in q else q.replace(
