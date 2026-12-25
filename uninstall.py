@@ -27,6 +27,9 @@ print(f":: restored {restored} files")
 added = [
     CONF / "hypr/custom/tickerline.lua",
     CONF / "quickshell/ii/modules/ii/bar/TickerTokens.qml",
+    CONF / "quickshell/ii/modules/ii/bar/TickerYoutube.qml",
+    CONF / "quickshell/ii/modules/ii/bar/TickerYoutubePanel.qml",
+    CONF / "quickshell/ii/modules/ii/bar/TickerYoutubeButton.qml",
     CONF / "quickshell/ii/modules/common/models/quickToggles/MotionToggle.qml",
     CONF / "quickshell/ii/services/ai/ClaudeCodeApiStrategy.qml",
     CONF / "quickshell/ii/assets/icons/claude-symbolic.svg",
@@ -43,6 +46,9 @@ for gtk in ("gtk-3.0", "gtk-4.0"):
     if css.exists() and "tickerline pins" in css.read_text():
         css.unlink()
 for d in (HOME / ".local/share/tickerline", HOME / ".local/state/tickerline"):
+    shutil.rmtree(d, ignore_errors=True)
+# YouTube panel: the numbers it collected and its settings, which hold the API key
+for d in (HOME / ".cache/youtube-stats", CONF / "youtube-stats"):
     shutil.rmtree(d, ignore_errors=True)
 
 # custom/general.lua had no backup if install.py created it; drop just our line

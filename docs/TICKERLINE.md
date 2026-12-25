@@ -38,7 +38,8 @@ This document is the full reference: the design rules, every color and size, how
 | Runtime state | `~/.local/state/tickerline/matte` and `night`, each `on` or `off` |
 | Tokens at runtime | `~/.local/state/quickshell/user/generated/ticker-tokens.json`, read by `TickerTokens.qml` |
 | Hyprland settings | `desktop/hypr/tickerline.lua`, installed to `~/.config/hypr/custom/` |
-| Replacement QML | `desktop/ii/` (bar, right sidebar, Matte toggle, Claude Code AI strategy) |
+| Replacement QML | `desktop/ii/` (bar, right sidebar, Matte toggle, YouTube panel, Claude Code AI strategy) |
+| YouTube numbers | `desktop/youtube_stats.py`, settings in `~/.config/youtube-stats/`, cache in `~/.cache/youtube-stats/` |
 | Lock screen layout | `desktop/hyprlock.conf` |
 | GRUB theme | `grub/boot-terminal/`, installed by `sudo grub/install.sh` |
 | Mockups | `design/qwd/projects/tickerline/screens/`; the ones shown in these docs are in `docs/images/` |
@@ -316,7 +317,7 @@ The mockups (in QWD; copies in `docs/images/`) show the target. The running them
 | Background | `surface-base` at 0.92 with blur, 1 px `divider` bottom edge with tick marks |
 | Left | 12×12 cyan square (opens the left sidebar), window class (caption, `text-muted`), window title (body, `text-primary`) |
 | Center | Workspaces 1 to 10 |
-| Right, right to left | Date `SAT 24 OCT` (mono 9, muted), clock `13:30` (mono 10/600, primary), divider, battery %, battery icon lying flat with the terminal pointing right, volume, network, notifications, divider, `CPU 12%` `MEM 5.1G` (label mono 9 muted, value mono 10 primary), tray |
+| Right, right to left | Date `SAT 24 OCT` (mono 9, muted), clock `13:30` (mono 10/600, primary), divider, battery %, battery icon lying flat with the terminal pointing right, volume, network, notifications, divider, `CPU 12%` `MEM 5.1G` (label mono 9 muted, value mono 10 primary), YouTube icon (only when set up), tray |
 | Icons | 16 px, `text-secondary`, 16 px between modules |
 | Dividers | 1×20 px `divider` between module groups |
 
@@ -485,14 +486,29 @@ The AI tab runs the local Claude Code CLI instead of a web API. It uses the Clau
 
 The protocol details are in [NOTES.md](../NOTES.md#sidebar-ai-claude-code).
 
-### 5.10 Shortcuts
+### 5.10 YouTube panel
+
+Optional; nothing shows until `youtube_stats.py setup` has run.
+
+| Property | Value |
+| --- | --- |
+| Position | Top right, 16 px below the bar and 16 px from the edge. On the wallpaper, behind every window; the bar icon shows the same panel above them |
+| Size | 400 px wide, height from content |
+| Surface | `surface-overlay` at 0.92, 1 px `divider` border |
+| Header | YOUTUBE (section label), time of the last refresh (BlexMono 9 pt, `text-muted`) or the error (Plex Sans 9 pt, `warning`), 32 px refresh button |
+| Channel | 32 px square logo, title (Plex Sans 10 pt/600). SUBS, VIEWS and 24 H as labels (BlexMono 8 pt, `text-muted`) over values (BlexMono 11 pt/600). Newest video (Plex Sans 9 pt, `text-secondary`) with its views and likes |
+| Bar icon | `smart_display`, 18 px, `text-secondary`, `accent` while the popup is open |
+| Refresh | Every 15 minutes, on opening and with the button; never more often than every 30 seconds |
+| Closing | Click outside, Escape or the icon again |
+
+### 5.11 Shortcuts
 
 | Keys | Action |
 | --- | --- |
 | Super + H | ii's cheat sheet. Added because Super + / needs Shift on some layouts (German, for one) |
 | Super + Shift + Alt + right click | Sends the selected text to the AI tab with a summary prompt, always on Haiku and in the text's language. Apps that don't publish their selection fall back to the clipboard |
 
-### 5.11 GTK, Qt and KDE apps
+### 5.12 GTK, Qt and KDE apps
 
 | App | Approach |
 | --- | --- |
@@ -501,7 +517,7 @@ The protocol details are in [NOTES.md](../NOTES.md#sidebar-ai-claude-code).
 | KDE and Qt (Dolphin and others) | A KDE color scheme per palette, `Tickerline` and `TickerlineMatte`. Window and view `surface-base`, buttons and headers `surface-raised`, selection `selection-bg`, tooltips `surface-overlay`. Links `accent-hover`, negative `error`, neutral `warning`, positive `success` |
 | Fonts | IBM Plex Sans 10 and BlexMono Nerd Font 10, through gsettings, `kdeglobals` and fontconfig |
 
-### 5.12 Cursor and icons
+### 5.13 Cursor and icons
 
 | What | Choice | Why |
 | --- | --- | --- |

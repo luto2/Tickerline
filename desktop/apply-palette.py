@@ -324,6 +324,23 @@ qml_tokens = lambda q: re.sub(r'"\{\{([a-z0-9-]+)\}\}"', r'(TickerTokens.t["\1"]
 patch(II.parent / "ii/bar/BarContent.qml", lambda _: qml_tokens((HERE / "ii/BarContent.qml").read_text()))
 patch(II.parent / "ii/sidebarRight/SidebarRightContent.qml", lambda _: qml_tokens((HERE / "ii/SidebarRightContent.qml").read_text()))
 patch(II.parent / "ii/bar/TickerTokens.qml", lambda _: (HERE / "ii/TickerTokens.qml").read_text())
+# YouTube numbers: bar button, popup and the panel on the wallpaper. Hidden until youtube_stats.py setup has run
+for name in ("TickerYoutube", "TickerYoutubePanel", "TickerYoutubeButton"):
+    patch(II.parent / f"ii/bar/{name}.qml", lambda _: qml_tokens((HERE / f"ii/{name}.qml").read_text())
+          .replace("@@SCRIPT@@", str(HERE / "youtube_stats.py")))
+# Inside ii's wallpaper layer, not a layer of its own: two surfaces on the same level stack in the order they
+# appear, and ii re-creates its wallpaper after a fullscreen window
+patch(II.parent / "ii/background/Background.qml", lambda q: q if "TickerYoutubePanel" in q else q.replace(
+    "import qs.modules.ii.background.widgets\n", "import qs.modules.ii.background.widgets\nimport qs.modules.ii.bar\n", 1).replace(
+    "            WidgetCanvas {\n                id: widgetCanvas\n", """            TickerYoutubePanel { // tickerline: 16 px below the bar, behind every window
+                z: 1
+                anchors { top: parent.top; right: parent.right; topMargin: 56; rightMargin: 16 }
+                visible: TickerYoutube.configured && !GlobalStates.screenLocked
+            }
+
+            WidgetCanvas {
+                id: widgetCanvas
+""", 1))
 # The Dark Mode toggle is dead here (dark only, matugen off): it becomes the Matte toggle
 patch(II / "models/quickToggles/DarkModeToggle.qml",
       lambda _: (HERE / "ii/MatteToggle.qml").read_text().replace("@@SCRIPT@@", str(HERE / "apply-palette.py")))

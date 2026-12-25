@@ -20,6 +20,7 @@ The full reference (design rules, every color and size, how the scripts work) is
 - **Matte palette:** a calmer, lower-contrast variant for evenings. It has its own toggle in the quick panel (it replaces ii's Dark Mode toggle, since the theme is dark only). Night Light turns it on as well.
 - **Shape and motion:** no rounded corners anywhere, 2 px borders, no shadows, one ease-out curve with no overshoot.
 - **Top bar:** window title on the left, workspaces in a bracket frame in the middle (with the app icon of each busy workspace), system info and clock on the right.
+- **YouTube panel** (optional): subscribers, views, the last 24 hours and the newest video of your channels, on the wallpaper at the top right. The icon left of CPU shows it above your windows. It stays hidden until you [set it up](#youtube-panel).
 - **Right sidebar:** quick tiles, notifications grouped per app, and Calendar / To Do / Timer tabs.
 - **Lock screen** (hyprlock) in the boot menu's layout, with a button that opens the login screen for another user (GDM only).
 - **Launcher** (fuzzel), **terminal** (kitty) spacing, **fonts** (IBM Plex Sans, BlexMono Nerd Font, Chakra Petch), **icons** (Papirus-Dark) and **cursor** (Bibata Original Classic).
@@ -89,6 +90,21 @@ python3 ~/.local/share/tickerline/apply-palette.py --matte toggle
 
 While Night Light is on, Matte is on too; the toggle then says "On with Night Light". Everything switches live, without restarting the shell.
 
+## YouTube panel
+
+Shows public numbers for up to 10 channels. It needs an API key of your own:
+
+1. In [Google Cloud](https://console.cloud.google.com/apis/credentials), enable **YouTube Data API v3**, then Create credentials > API key. Restrict the key to that API.
+2. Run this and enter the key and your channels (`@handle` or channel ID):
+   ```
+   python3 ~/.local/share/tickerline/youtube_stats.py setup
+   ```
+3. Restart the shell (log out and back in), or wait up to 5 minutes.
+
+The numbers refresh every 15 minutes, when you open the panel, and with its refresh button. Until there are 24 hours of history, the third number covers the time since the setup and its label says how long that is. A click on a channel or a video opens it in the browser.
+
+The key is stored in `~/.config/youtube-stats/config.json`, readable only by you. It can only read public data. To hide the panel again, delete that folder.
+
 ## GRUB boot menu
 
 `grub/install.sh` copies the theme to your GRUB folder, builds the fonts from IBM Plex Mono, sets `GRUB_THEME` and a 1920×1080 mode in `/etc/default/grub`, and regenerates `grub.cfg`. Your old `/etc/default/grub` is kept as `/etc/default/grub.pre-tickerline`.
@@ -101,7 +117,7 @@ Menu entries get their icon from their class: Arch entries use `--class arch`, W
 python3 ~/.local/share/tickerline/uninstall.py
 ```
 
-Run it from the clone if you deleted the installed copy. It puts every `.pre-tickerline` file back and removes what the theme added. Fonts, the cursor and the font settings stay. Then restart the shell (log out and back in) and pick a wallpaper in ii so matugen recolors everything.
+Run it from the clone if you deleted the installed copy. It puts every `.pre-tickerline` file back and removes what the theme added, including the YouTube panel's API key. Fonts, the cursor and the font settings stay. Then restart the shell (log out and back in) and pick a wallpaper in ii so matugen recolors everything.
 
 If you updated ii after installing, the backups of ii's own files are older than your ii. After uninstalling, run ii's update again so it rewrites them.
 
@@ -123,7 +139,8 @@ desktop/
   palette-matte.json      matte palette, synced from design/qwd/
   hyprlock.conf           lock screen layout
   hypr/                   Hyprland shape, motion, cursor and keybind settings
-  ii/                     replacement QML for ii's bar and sidebar, the Matte toggle
+  ii/                     replacement QML for ii's bar and sidebar, the Matte toggle, the YouTube panel
+  youtube_stats.py        gets the YouTube numbers and keeps the API key
   wallpaper.png
 grub/                     boot menu theme, installer, QEMU preview
 docs/                     the full reference (.md, and .odt built by dev/build-docs.py)

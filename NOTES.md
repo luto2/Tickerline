@@ -35,6 +35,14 @@ Edit the files in this repo, then run `python3 install.py` again (or, for palett
 - The CLI runs in `$HOME` and loads your user hooks and skills like any other session. Every turn counts against the same usage limits as your other sessions.
 - `policies.weeb = 0` hides the Anime tab. `ai.extraModels` is set to `[]` because ii brings back its OpenRouter default model when the key is missing.
 
+## YouTube panel
+
+- `youtube_stats.py` makes every request and prints JSON; the QML only runs it. `TickerYoutube.qml` is the shared state, `TickerYoutubePanel.qml` the card, `TickerYoutubeButton.qml` the bar icon with its popup.
+- The panel behind the windows is a child of ii's `Background.qml`, not a layer of its own. ii's wallpaper sits on the bottom layer too, surfaces on one layer stack in the order they appear, and ii re-creates the wallpaper after a fullscreen window.
+- YouTube's servers return different counts for the same video within a minute. The script shows the highest count of the last 6 hours, so numbers don't jump back.
+- Titles come from the web: keep `textFormat: Text.PlainText`, or a title with HTML could load images. Keep the key in the request header, never in the URL or on the command line.
+- A copy of `youtube_stats.py` also drives a KDE Plasma widget in another repo. It has to keep working without anything from this one.
+
 ## Units and syntax
 
 - kitty padding is in points: 12 pt = 16 px.
