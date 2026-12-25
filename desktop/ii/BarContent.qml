@@ -167,7 +167,7 @@ Item {
         }
     }
 
-    // Right: tray, CPU/MEM ticker | notifications, network, volume, battery | clock, date.
+    // Right: tray, YouTube, CPU/MEM ticker | notifications, network, volume, battery | clock, date.
     // Click = right sidebar, scroll = volume
     FocusedScrollMouseArea {
         id: rightArea
@@ -190,6 +190,8 @@ Item {
                 Layout.fillHeight: true
                 invertSide: Config?.options.bar.bottom
             }
+
+            TickerYoutubeButton {}
 
             Row {
                 spacing: 6
